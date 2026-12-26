@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TCW Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1c36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TCW Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#f6f4f0;color:#15213a;font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+#site{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0e1c36}
+#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#f6f4f0}
+#wait i{width:28px;height:28px;border:3px solid #d8d0c3;border-top-color:#0e1c36;border-radius:50%;animation:r .9s linear infinite}
+#wait.no i{display:none}#wait p{margin:0;max-width:26em}#wait button{display:none;min-height:46px;padding:0 24px;border:0;border-radius:99px;background:#0e1c36;color:#f3eee7;font:600 15px Montserrat,system-ui,sans-serif}#wait.no button{display:block}
+@keyframes r{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#wait i{animation-duration:3s}}
+</style>
+</head>
+<body>
+<iframe id="site" title="The Chandigarh Walk website" src="../the-chandigarh-walk/index.html#enquire"></iframe>
+<div id="wait" role="status"><i aria-hidden="true"></i><p>Opening the admin</p><button type="button" onclick="location.reload()">Try again</button></div>
+<script src="app.js"></script>
+<script>
+TCWApp.site().then(W=>{window.TCWSite=W;W.db=TCWApp.db;const s=document.createElement('script');s.src='admin.js';s.onload=()=>{TCWAdmin.open('overview');setTimeout(()=>document.getElementById('wait').remove(),400)};s.onerror=()=>{throw 0};document.body.append(s)}).catch(()=>{const w=document.getElementById('wait');w.classList.add('no');w.querySelector('p').textContent='The website did not open. It has to be online first, and this device needs a connection.'});
+</script>
+</body>
+</html>

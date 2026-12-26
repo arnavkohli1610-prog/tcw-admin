@@ -1,0 +1,1 @@
+{"name":"TCW Admin","short_name":"TCW Admin","description":"Admin app of The Chandigarh Walk website","start_url":"./","scope":"./","display":"standalone","background_color":"#0e1c36","theme_color":"#0e1c36","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
